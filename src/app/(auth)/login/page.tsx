@@ -1,0 +1,53 @@
+import { Suspense } from "react";
+import { redirect } from "next/navigation";
+import type { Metadata } from "next";
+import { isGoogleAuthConfigured } from "@/auth";
+import { getCurrentUser } from "@/lib/helpers";
+import { Footer, Navbar } from "@/components/store/StoreShell";
+import { LoginForm } from "@/components/auth/AuthForms";
+
+export const metadata: Metadata = {
+  title: "Login",
+};
+
+async function LoginContent({
+  searchParams,
+}: {
+  searchParams: Promise<{ callbackUrl?: string }>;
+}) {
+  const [user, sp] = await Promise.all([getCurrentUser(), searchParams]);
+  const callbackUrl = sp.callbackUrl || "/";
+
+  if (user) {
+    redirect(callbackUrl.startsWith("/") ? callbackUrl : "/");
+  }
+
+  return (
+    <LoginForm
+      callbackUrl={callbackUrl.startsWith("/") ? callbackUrl : "/"}
+      googleEnabled={isGoogleAuthConfigured}
+    />
+  );
+}
+
+export default function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ callbackUrl?: string }>;
+}) {
+  return (
+    <div className="min-h-screen flex flex-col">
+      <Navbar />
+      <main className="flex-1 flex items-center justify-center px-4 py-12">
+        <Suspense
+          fallback={
+            <div className="w-full max-w-md h-96 rounded-3xl border border-slate-200 bg-white animate-pulse" />
+          }
+        >
+          <LoginContent searchParams={searchParams} />
+        </Suspense>
+      </main>
+      <Footer />
+    </div>
+  );
+}
