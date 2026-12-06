@@ -1,0 +1,60 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+import { ArrowRight } from "lucide-react";
+import { getCachedHomeCatalog } from "@/lib/services/product.service";
+
+export const metadata: Metadata = {
+  title: "Categories",
+  description: "Explore all product categories and subcategories on NovaCart.",
+};
+
+export default async function CategoriesPage() {
+  const { categories } = await getCachedHomeCatalog();
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-8">
+      <div>
+        <h1 className="text-3xl font-extrabold text-slate-900">
+          All Categories
+        </h1>
+        <p className="mt-1 text-sm text-slate-500">
+          Choose a department or jump straight into a sub-category.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        {categories.map((cat) => (
+          <div
+            key={cat.name}
+            className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-4"
+          >
+            <div className="flex items-center justify-between">
+              <Link
+                href={`/categories/${cat.name}`}
+                className="text-xl font-bold capitalize text-slate-900 hover:text-indigo-600 inline-flex items-center gap-2"
+              >
+                {cat.name}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
+                {cat.count} products
+              </span>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {cat.subCategories.map((sub) => (
+                <Link
+                  key={sub}
+                  href={`/categories/${cat.name}/${sub}`}
+                  className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-sm font-medium capitalize text-slate-700 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 transition-colors"
+                >
+                  {sub}
+                </Link>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
