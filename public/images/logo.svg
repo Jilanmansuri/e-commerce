@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 40" fill="none">
+  <defs>
+    <linearGradient id="nc-grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="100%" stop-color="#0EA5E9" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="36" height="36" rx="10" fill="url(#nc-grad)" />
+  <path d="M11 13h3.2l2.4 11.2a1.5 1.5 0 0 0 1.47 1.18h8.7a1.5 1.5 0 0 0 1.45-1.12l1.6-6.26H15.2" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="18" cy="30" r="1.8" fill="#FFFFFF" />
+  <circle cx="27" cy="30" r="1.8" fill="#FFFFFF" />
+  <text x="48" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800" letter-spacing="-0.03em" fill="#0F172A">Nova<tspan fill="#4F46E5">Cart</tspan></text>
+</svg>
