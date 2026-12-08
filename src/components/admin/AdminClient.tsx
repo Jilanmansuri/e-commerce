@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useForm, type Resolver } from "react-hook-form";
@@ -34,9 +35,13 @@ export function AdminSidebar() {
     <aside className="w-full md:w-64 shrink-0 bg-slate-900 text-slate-100 flex flex-col">
       <div className="h-16 px-5 flex items-center justify-between border-b border-slate-800">
         <Link href="/admin" className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-500 text-sm font-extrabold text-white">
-            NC
-          </span>
+          <Image
+            src="/images/logo-mark.svg"
+            alt="NovaCart"
+            width={34}
+            height={34}
+            className="h-8.5 w-8.5 shrink-0"
+          />
           <div>
             <p className="text-sm font-bold leading-none text-white">NovaCart</p>
             <p className="text-[11px] font-medium text-indigo-300 mt-0.5">

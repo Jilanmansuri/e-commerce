@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { isGoogleAuthConfigured } from "@/auth";
@@ -15,6 +16,7 @@ async function LoginContent({
 }: {
   searchParams: Promise<{ callbackUrl?: string }>;
 }) {
+  await connection();
   const [user, sp] = await Promise.all([getCurrentUser(), searchParams]);
   const callbackUrl = sp.callbackUrl || "/";
 

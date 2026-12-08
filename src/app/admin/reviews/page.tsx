@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { requireAdmin } from "@/lib/helpers";
+import { requireAdminPage } from "@/lib/helpers";
 import { formatDate } from "@/lib/order-status";
 import { getAllReviewsForAdmin } from "@/lib/services/review.service";
 import { StarRating } from "@/components/store/StoreShell";
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminReviewsPage() {
-  await requireAdmin();
+  await requireAdminPage();
   const reviews = await getAllReviewsForAdmin();
 
   return (

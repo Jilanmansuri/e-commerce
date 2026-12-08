@@ -72,10 +72,10 @@ export function Navbar() {
             <Image
               src="/images/logo.svg"
               alt={process.env.NEXT_PUBLIC_STORE_NAME || "NovaCart"}
-              width={150}
+              width={164}
               height={34}
               priority
-              className="h-8 w-auto"
+              className="h-8.5 w-auto"
             />
           </Link>
 
@@ -105,7 +105,7 @@ export function Footer() {
             <Image
               src="/images/logo.svg"
               alt="NovaCart"
-              width={140}
+              width={154}
               height={32}
               className="h-8 w-auto"
             />

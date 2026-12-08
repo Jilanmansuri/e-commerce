@@ -3,7 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft, MapPin, User } from "lucide-react";
-import { requireAdmin } from "@/lib/helpers";
+import { requireAdminPage } from "@/lib/helpers";
 import { formatCurrency, formatDate } from "@/lib/order-status";
 import { getOrderByIdForActor } from "@/lib/services/order.service";
 import { OrderStatusBadge } from "@/components/store/StoreShell";
@@ -19,7 +19,7 @@ export default async function AdminOrderDetailPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const [admin, { id }] = await Promise.all([requireAdmin(), params]);
+  const [admin, { id }] = await Promise.all([requireAdminPage(), params]);
   const order = await getOrderByIdForActor(id, {
     id: admin.id,
     role: admin.role,

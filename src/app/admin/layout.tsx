@@ -2,11 +2,13 @@ import { Suspense, type ReactNode } from "react";
 import Link from "next/link";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { ShieldAlert } from "lucide-react";
 import { getCurrentUser } from "@/lib/helpers";
 import { AdminSidebar } from "@/components/admin/AdminClient";
 
 async function AdminAuthGate({ children }: { children: ReactNode }) {
+  await connection();
   const headerList = await headers();
   const currentPath = headerList.get("x-pathname") || "/admin";
   const user = await getCurrentUser();

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft } from "lucide-react";
-import { requireAdmin } from "@/lib/helpers";
+import { requireAdminPage } from "@/lib/helpers";
 import { getProductById } from "@/lib/services/product.service";
 import { updateProductAction } from "@/actions";
 import { AdminProductForm } from "@/components/admin/AdminClient";
@@ -16,7 +16,7 @@ export default async function AdminEditProductPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  await requireAdmin();
+  await requireAdminPage();
   const { id } = await params;
   const product = await getProductById(id, true);
 

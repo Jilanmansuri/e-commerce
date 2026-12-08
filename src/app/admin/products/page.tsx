@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { Pencil, Plus, Search } from "lucide-react";
-import { requireAdmin } from "@/lib/helpers";
+import { requireAdminPage } from "@/lib/helpers";
 import { formatCurrency } from "@/lib/order-status";
 import {
   getCachedFilterMetadata,
@@ -23,7 +23,7 @@ export default async function AdminProductsPage({
     page?: string;
   }>;
 }) {
-  await requireAdmin();
+  await requireAdminPage();
   const sp = await searchParams;
   const search = sp.search || "";
   const category = sp.category || "";

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { connection } from "next/server";
 import { redirect, unstable_rethrow } from "next/navigation";
 import { auth } from "@/auth";
 import type { UserRole } from "@/types";
@@ -46,11 +47,17 @@ export async function requireAdmin(): Promise<SessionUser> {
 export async function requirePageUser(
   callbackUrl: string
 ): Promise<SessionUser> {
+  await connection();
   const user = await getCurrentUser();
   if (!user) {
     redirect(`/login?callbackUrl=${encodeURIComponent(callbackUrl)}`);
   }
   return user;
+}
+
+export async function requireAdminPage(): Promise<SessionUser> {
+  await connection();
+  return requireAdmin();
 }
 
 export async function parseJsonBody(

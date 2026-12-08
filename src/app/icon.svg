@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="nc-bg" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4338CA" />
+      <stop offset="52%" stop-color="#4F46E5" />
+      <stop offset="100%" stop-color="#0EA5E9" />
+    </linearGradient>
+    <linearGradient id="nc-star" x1="36" y1="12" x2="48" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF08A" />
+      <stop offset="100%" stop-color="#FFFFFF" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#nc-bg)" />
+  <path
+    d="M15 20h5.4l4.1 19.2a2.6 2.6 0 0 0 2.54 2.04h16.6a2.6 2.6 0 0 0 2.52-1.95l2.7-10.55H22.2"
+    stroke="#FFFFFF"
+    stroke-width="3.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="27.2" cy="48.5" r="3" fill="#FFFFFF" />
+  <circle cx="42.8" cy="48.5" r="3" fill="#FFFFFF" />
+  <path
+    d="M42.5 11.5l1.65 4.35 4.35 1.65-4.35 1.65-1.65 4.35-1.65-4.35-4.35-1.65 4.35-1.65 1.65-4.35Z"
+    fill="url(#nc-star)"
+  />
+</svg>

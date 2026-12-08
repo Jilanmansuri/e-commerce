@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { requireAdmin } from "@/lib/helpers";
+import { requireAdminPage } from "@/lib/helpers";
 import { formatCurrency, formatDate } from "@/lib/order-status";
 import { connectToDatabase } from "@/lib/mongodb";
 import { Order, User } from "@/models";
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminUsersPage() {
-  await requireAdmin();
+  await requireAdminPage();
   await connectToDatabase();
 
   const [users, orderCounts] = await Promise.all([

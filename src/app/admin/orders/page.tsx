@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Search } from "lucide-react";
-import { requireAdmin } from "@/lib/helpers";
+import { requireAdminPage } from "@/lib/helpers";
 import { formatCurrency, formatDate } from "@/lib/order-status";
 import { getAdminOrders } from "@/lib/services/order.service";
 import { OrderStatusBadge } from "@/components/store/StoreShell";
@@ -27,7 +27,7 @@ export default async function AdminOrdersPage({
 }: {
   searchParams: Promise<{ status?: string; search?: string; page?: string }>;
 }) {
-  await requireAdmin();
+  await requireAdminPage();
   const sp = await searchParams;
   // Opens on Pending orders by default per G3
   const activeStatus = (sp.status || "PENDING").toUpperCase();
