@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, ShieldCheck, Sparkles, Truck } from "lucide-react";
 import { getCachedHomeCatalog } from "@/lib/services/product.service";
 import { ProductCard } from "@/components/store/ProductCard";
@@ -109,19 +110,30 @@ export default async function HomePage() {
             <Link
               key={cat.name}
               href={`/categories/${cat.name}`}
-              className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all hover:border-indigo-300 hover:shadow-md"
+              className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition-all hover:border-indigo-300 hover:shadow-md"
             >
-              <div className="flex items-center justify-between">
-                <h3 className="text-lg font-bold capitalize text-slate-900 group-hover:text-indigo-600">
-                  {cat.name}
-                </h3>
-                <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600">
-                  {cat.count} items
-                </span>
+              <div className="relative h-36 w-full bg-slate-50 overflow-hidden">
+                <Image
+                  src={cat.image}
+                  alt={cat.name}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                />
               </div>
-              <p className="mt-2 text-xs text-slate-500 capitalize line-clamp-1">
-                {cat.subCategories.join(" • ")}
-              </p>
+              <div className="p-4">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-lg font-bold capitalize text-slate-900 group-hover:text-indigo-600">
+                    {cat.name}
+                  </h3>
+                  <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600">
+                    {cat.count} items
+                  </span>
+                </div>
+                <p className="mt-1.5 text-xs text-slate-500 capitalize line-clamp-1">
+                  {cat.subCategories.join(" • ")}
+                </p>
+              </div>
             </Link>
           ))}
         </div>

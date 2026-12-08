@@ -39,42 +39,6 @@ interface RawSeedProduct {
   isActive: boolean;
 }
 
-const CATEGORY_COLORS: Record<string, [string, string, string]> = {
-  electronics: ["#4F46E5", "#0EA5E9", "#EEF2FF"],
-  fashion: ["#DB2777", "#F97316", "#FDF2F8"],
-  home: ["#059669", "#14B8A6", "#ECFDF5"],
-  accessories: ["#7C3AED", "#EC4899", "#F5F3FF"],
-};
-
-function generateCategorySvg(category: string): string {
-  const [c1, c2, bg] = CATEGORY_COLORS[category] ?? [
-    "#334155",
-    "#64748B",
-    "#F8FAFC",
-  ];
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="600" y2="600" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="${bg}" />
-      <stop offset="100%" stop-color="#FFFFFF" />
-    </linearGradient>
-    <linearGradient id="accent" x1="150" y1="120" x2="450" y2="420" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="${c1}" />
-      <stop offset="100%" stop-color="${c2}" />
-    </linearGradient>
-  </defs>
-  <rect width="600" height="600" rx="32" fill="url(#bg)" />
-  <circle cx="480" cy="120" r="140" fill="${c1}" fill-opacity="0.08" />
-  <circle cx="110" cy="490" r="160" fill="${c2}" fill-opacity="0.08" />
-  <rect x="170" y="130" width="260" height="260" rx="48" fill="url(#accent)" fill-opacity="0.14" stroke="url(#accent)" stroke-width="3" />
-  <rect x="220" y="180" width="160" height="160" rx="32" fill="url(#accent)" />
-  <path d="M268 260l22 22 44-44" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
-  <text x="300" y="455" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" letter-spacing="2" fill="${c1}">${category.toUpperCase()}</text>
-</svg>
-`;
-}
-
 async function seed() {
   loadEnv();
   await connectToDatabase();
@@ -83,16 +47,6 @@ async function seed() {
   const rawProducts = JSON.parse(
     fs.readFileSync(jsonPath, "utf-8")
   ) as RawSeedProduct[];
-
-  const imgDir = path.resolve(process.cwd(), "public/images/products");
-  fs.mkdirSync(imgDir, { recursive: true });
-  for (const cat of Object.keys(CATEGORY_COLORS)) {
-    fs.writeFileSync(
-      path.join(imgDir, `${cat}.svg`),
-      generateCategorySvg(cat),
-      "utf-8"
-    );
-  }
 
   console.log(`Seeding ${rawProducts.length} products...`);
   const seededProducts = [];

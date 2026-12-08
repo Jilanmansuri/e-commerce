@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import { getCachedHomeCatalog } from "@/lib/services/product.service";
@@ -26,31 +27,45 @@ export default async function CategoriesPage() {
         {categories.map((cat) => (
           <div
             key={cat.name}
-            className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-4"
+            className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs flex flex-col sm:flex-row"
           >
-            <div className="flex items-center justify-between">
-              <Link
-                href={`/categories/${cat.name}`}
-                className="text-xl font-bold capitalize text-slate-900 hover:text-indigo-600 inline-flex items-center gap-2"
-              >
-                {cat.name}
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
-                {cat.count} products
-              </span>
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              {cat.subCategories.map((sub) => (
+            <Link
+              href={`/categories/${cat.name}`}
+              className="relative h-44 sm:h-auto sm:w-44 shrink-0 bg-slate-50"
+            >
+              <Image
+                src={cat.image}
+                alt={cat.name}
+                fill
+                sizes="(max-width: 640px) 100vw, 176px"
+                className="object-cover"
+              />
+            </Link>
+            <div className="flex-1 p-6 space-y-4">
+              <div className="flex items-center justify-between">
                 <Link
-                  key={sub}
-                  href={`/categories/${cat.name}/${sub}`}
-                  className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-sm font-medium capitalize text-slate-700 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 transition-colors"
+                  href={`/categories/${cat.name}`}
+                  className="text-xl font-bold capitalize text-slate-900 hover:text-indigo-600 inline-flex items-center gap-2"
                 >
-                  {sub}
+                  {cat.name}
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
-              ))}
+                <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
+                  {cat.count} products
+                </span>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                {cat.subCategories.map((sub) => (
+                  <Link
+                    key={sub}
+                    href={`/categories/${cat.name}/${sub}`}
+                    className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-sm font-medium capitalize text-slate-700 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 transition-colors"
+                  >
+                    {sub}
+                  </Link>
+                ))}
+              </div>
             </div>
           </div>
         ))}

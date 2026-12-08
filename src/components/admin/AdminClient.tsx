@@ -170,7 +170,8 @@ export function AdminProductForm({
       subCategory: initialProduct?.subCategory ?? "mobile",
       brand: initialProduct?.brand ?? "",
       imagesText:
-        initialProduct?.images.join("\n") ?? "/images/products/electronics.svg",
+        initialProduct?.images.join("\n") ??
+        "/images/products/aerophone-x15-pro-5g.jpg",
       variantsText: initialProduct?.variants.join(", ") ?? "Standard",
       isFeatured: initialProduct?.isFeatured ?? false,
       isActive: initialProduct?.isActive ?? true,

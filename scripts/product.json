@@ -8,7 +8,7 @@
     "category": "electronics",
     "subCategory": "mobile",
     "brand": "AeroTech",
-    "images": ["/images/products/electronics.svg"],
+    "images": ["/images/products/aerophone-x15-pro-5g.jpg"],
     "variants": ["128GB / Obsidian", "256GB / Titanium", "512GB / Glacier Blue"],
     "isFeatured": true,
     "isActive": true
@@ -22,7 +22,7 @@
     "category": "electronics",
     "subCategory": "mobile",
     "brand": "Pulse",
-    "images": ["/images/products/electronics.svg"],
+    "images": ["/images/products/pulselite-5g-everyday-phone.jpg"],
     "variants": ["128GB / Mint", "256GB / Graphite"],
     "isFeatured": false,
     "isActive": true
@@ -36,7 +36,7 @@
     "category": "electronics",
     "subCategory": "laptops",
     "brand": "ZenCore",
-    "images": ["/images/products/electronics.svg"],
+    "images": ["/images/products/zenbook-pro-studio-14-laptop.jpg"],
     "variants": ["16GB / 512GB", "16GB / 1TB", "32GB / 1TB"],
     "isFeatured": true,
     "isActive": true
@@ -50,7 +50,7 @@
     "category": "electronics",
     "subCategory": "laptops",
     "brand": "Vortex",
-    "images": ["/images/products/electronics.svg"],
+    "images": ["/images/products/vortexbook-gaming-16.jpg"],
     "variants": ["16GB / 1TB", "32GB / 2TB"],
     "isFeatured": false,
     "isActive": true
@@ -64,7 +64,7 @@
     "category": "electronics",
     "subCategory": "audio",
     "brand": "SonicWave",
-    "images": ["/images/products/electronics.svg"],
+    "images": ["/images/products/sonicwave-anc-studio-headphones.jpg"],
     "variants": ["Matte Black", "Warm Silver", "Midnight Navy"],
     "isFeatured": true,
     "isActive": true
@@ -78,7 +78,7 @@
     "category": "electronics",
     "subCategory": "audio",
     "brand": "SonicWave",
-    "images": ["/images/products/electronics.svg"],
+    "images": ["/images/products/echopods-pro-wireless-earbuds.jpg"],
     "variants": ["Pearl White", "Graphite"],
     "isFeatured": false,
     "isActive": true
@@ -92,7 +92,7 @@
     "category": "electronics",
     "subCategory": "wearables",
     "brand": "ChronoFit",
-    "images": ["/images/products/electronics.svg"],
+    "images": ["/images/products/chronofit-ultra-smartwatch.jpg"],
     "variants": ["44mm / Titanium", "44mm / Obsidian"],
     "isFeatured": true,
     "isActive": true
@@ -106,7 +106,7 @@
     "category": "fashion",
     "subCategory": "menswear",
     "brand": "NordicThread",
-    "images": ["/images/products/fashion.svg"],
+    "images": ["/images/products/nordic-minimalist-oxford-shirt.jpg"],
     "variants": ["S / Sky Blue", "M / Sky Blue", "L / Crisp White", "XL / Navy"],
     "isFeatured": true,
     "isActive": true
@@ -120,7 +120,7 @@
     "category": "fashion",
     "subCategory": "menswear",
     "brand": "UrbanFlex",
-    "images": ["/images/products/fashion.svg"],
+    "images": ["/images/products/urbanflex-selvedge-denim-jacket.jpg"],
     "variants": ["M / Indigo", "L / Indigo", "XL / Charcoal"],
     "isFeatured": false,
     "isActive": true
@@ -134,7 +134,7 @@
     "category": "fashion",
     "subCategory": "footwear",
     "brand": "StrideCloud",
-    "images": ["/images/products/fashion.svg"],
+    "images": ["/images/products/stridecloud-marathon-runners.jpg"],
     "variants": ["UK 8 / Cobalt", "UK 9 / Cobalt", "UK 10 / Onyx"],
     "isFeatured": true,
     "isActive": true
@@ -148,7 +148,7 @@
     "category": "fashion",
     "subCategory": "womenswear",
     "brand": "Kanso",
-    "images": ["/images/products/fashion.svg"],
+    "images": ["/images/products/kanso-linen-relaxed-blazer.jpg"],
     "variants": ["S / Sand", "M / Sand", "L / Olive"],
     "isFeatured": false,
     "isActive": true
@@ -162,7 +162,7 @@
     "category": "home",
     "subCategory": "lighting",
     "brand": "Lumina",
-    "images": ["/images/products/home.svg"],
+    "images": ["/images/products/lumina-architect-desk-lamp.jpg"],
     "variants": ["Anodized Black", "Brushed Silver"],
     "isFeatured": true,
     "isActive": true
@@ -176,7 +176,7 @@
     "category": "home",
     "subCategory": "kitchen",
     "brand": "BaristaPro",
-    "images": ["/images/products/home.svg"],
+    "images": ["/images/products/baristapro-precision-kettle.jpg"],
     "variants": ["0.9L / Matte Black", "0.9L / Stone White"],
     "isFeatured": false,
     "isActive": true
@@ -190,7 +190,7 @@
     "category": "home",
     "subCategory": "kitchen",
     "brand": "BaristaPro",
-    "images": ["/images/products/home.svg"],
+    "images": ["/images/products/aromacraft-ceramic-espresso-set.jpg"],
     "variants": ["Speckled Clay", "Slate Grey"],
     "isFeatured": false,
     "isActive": true
@@ -204,7 +204,7 @@
     "category": "accessories",
     "subCategory": "bags",
     "brand": "NomadTech",
-    "images": ["/images/products/accessories.svg"],
+    "images": ["/images/products/nomadtech-28l-waterproof-backpack.jpg"],
     "variants": ["Stealth Black", "Slate Olive"],
     "isFeatured": true,
     "isActive": true
@@ -218,7 +218,7 @@
     "category": "accessories",
     "subCategory": "peripherals",
     "brand": "KeyCraft",
-    "images": ["/images/products/accessories.svg"],
+    "images": ["/images/products/keycraft-mechanical-75-keyboard.jpg"],
     "variants": ["Linear Red / Carbon", "Tactile Brown / Retro"],
     "isFeatured": false,
     "isActive": true
