@@ -8,7 +8,7 @@ import { loginSchema } from "@/lib/validations";
 import type { UserRole } from "@/types";
 
 export const isGoogleAuthConfigured = Boolean(
-  process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET
+  process.env.AUTH_GOOGLE_ID?.trim() && process.env.AUTH_GOOGLE_SECRET?.trim()
 );
 
 const providers = [
@@ -52,14 +52,17 @@ const providers = [
   ...(isGoogleAuthConfigured
     ? [
         Google({
-          clientId: process.env.AUTH_GOOGLE_ID!,
-          clientSecret: process.env.AUTH_GOOGLE_SECRET!,
+          clientId: process.env.AUTH_GOOGLE_ID!.trim(),
+          clientSecret: process.env.AUTH_GOOGLE_SECRET!.trim(),
         }),
       ]
     : []),
 ];
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
+  trustHost: true,
+  secret:
+    process.env.AUTH_SECRET?.trim() || process.env.NEXTAUTH_SECRET?.trim(),
   providers,
   session: {
     strategy: "jwt",
