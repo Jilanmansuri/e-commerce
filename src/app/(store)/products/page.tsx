@@ -60,7 +60,7 @@ async function ProductsGrid({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">
             {sp.category ? (
               <span className="capitalize">
                 {sp.category}
@@ -71,14 +71,18 @@ async function ProductsGrid({
             )}
           </h1>
           {sp.search && (
-            <p className="text-sm text-slate-500 mt-0.5">
+            <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
               Search results for &ldquo;{sp.search}&rdquo;
             </p>
           )}
         </div>
       </div>
 
-      <Suspense fallback={<div className="h-16 rounded-2xl bg-white animate-pulse" />}>
+      <Suspense
+        fallback={
+          <div className="h-16 rounded-2xl bg-white dark:bg-slate-900 animate-pulse" />
+        }
+      >
         <ProductSortBar
           total={result.total}
           currentSort={currentSort}
@@ -87,11 +91,11 @@ async function ProductsGrid({
       </Suspense>
 
       {result.products.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center space-y-3">
-          <p className="text-base font-semibold text-slate-800">
+        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center space-y-3 dark:border-slate-700 dark:bg-slate-900">
+          <p className="text-base font-semibold text-slate-800 dark:text-slate-200">
             No products match your filters
           </p>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Try clearing some filters or searching for a different keyword.
           </p>
           <Link
@@ -117,7 +121,7 @@ async function ProductsGrid({
               {currentPage > 1 && (
                 <Link
                   href={buildPageHref(currentPage - 1)}
-                  className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                  className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
                 >
                   Previous
                 </Link>
@@ -130,7 +134,7 @@ async function ProductsGrid({
                     className={`rounded-lg px-3.5 py-2 text-sm font-semibold ${
                       pageNum === currentPage
                         ? "bg-indigo-600 text-white"
-                        : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                        : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
                     }`}
                   >
                     {pageNum}
@@ -140,7 +144,7 @@ async function ProductsGrid({
               {currentPage < result.totalPages && (
                 <Link
                   href={buildPageHref(currentPage + 1)}
-                  className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                  className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
                 >
                   Next
                 </Link>
@@ -162,12 +166,12 @@ export default function ProductsPage({
     <Suspense
       fallback={
         <div className="space-y-5">
-          <div className="h-16 rounded-2xl bg-white animate-pulse" />
+          <div className="h-16 rounded-2xl bg-white dark:bg-slate-900 animate-pulse" />
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {Array.from({ length: 6 }).map((_, i) => (
               <div
                 key={i}
-                className="h-80 rounded-2xl border border-slate-200 bg-white animate-pulse"
+                className="h-80 rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 animate-pulse"
               />
             ))}
           </div>

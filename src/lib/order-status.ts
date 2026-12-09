@@ -169,47 +169,56 @@ export const ORDER_STATUS_META: Record<
 > = {
   PENDING: {
     label: "Pending",
-    badgeClass: "bg-amber-100 text-amber-800 border-amber-200",
+    badgeClass:
+      "bg-amber-100 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800/60",
     description: "Order placed, waiting for admin confirmation.",
   },
   CONFIRMED: {
     label: "Confirmed",
-    badgeClass: "bg-blue-100 text-blue-800 border-blue-200",
+    badgeClass:
+      "bg-blue-100 text-blue-800 border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800/60",
     description: "Order accepted and being prepared for dispatch.",
   },
   SHIPPED: {
     label: "Shipped",
-    badgeClass: "bg-indigo-100 text-indigo-800 border-indigo-200",
+    badgeClass:
+      "bg-indigo-100 text-indigo-800 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800/60",
     description: "Order handed over to the courier.",
   },
   DELIVERED: {
     label: "Delivered",
-    badgeClass: "bg-emerald-100 text-emerald-800 border-emerald-200",
+    badgeClass:
+      "bg-emerald-100 text-emerald-800 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60",
     description: "Order delivered to the customer.",
   },
   CANCELLED: {
     label: "Cancelled",
-    badgeClass: "bg-slate-100 text-slate-700 border-slate-200",
+    badgeClass:
+      "bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700",
     description: "Order cancelled before shipping.",
   },
   REJECTED: {
     label: "Rejected",
-    badgeClass: "bg-rose-100 text-rose-800 border-rose-200",
+    badgeClass:
+      "bg-rose-100 text-rose-800 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800/60",
     description: "Order rejected by store administrator.",
   },
   RETURN_REQUESTED: {
     label: "Return Requested",
-    badgeClass: "bg-orange-100 text-orange-800 border-orange-200",
+    badgeClass:
+      "bg-orange-100 text-orange-800 border-orange-200 dark:bg-orange-950/60 dark:text-orange-300 dark:border-orange-800/60",
     description: "Customer requested a return; awaiting admin review.",
   },
   RETURNED: {
     label: "Returned",
-    badgeClass: "bg-teal-100 text-teal-800 border-teal-200",
+    badgeClass:
+      "bg-teal-100 text-teal-800 border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800/60",
     description: "Return approved and item received back.",
   },
   RETURN_REJECTED: {
     label: "Return Rejected",
-    badgeClass: "bg-red-100 text-red-800 border-red-200",
+    badgeClass:
+      "bg-red-100 text-red-800 border-red-200 dark:bg-red-950/60 dark:text-red-300 dark:border-red-800/60",
     description: "Return request was declined by administrator.",
   },
 };

@@ -35,18 +35,18 @@ export default async function AdminUsersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold text-slate-900">
+        <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">
           Registered Users
         </h1>
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-slate-500 dark:text-slate-400">
           Overview of customer and administrator accounts.
         </p>
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden">
+      <div className="rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden dark:border-slate-800 dark:bg-slate-900">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
+            <thead className="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500 dark:bg-slate-800/60 dark:border-slate-800 dark:text-slate-400">
               <tr>
                 <th className="px-4 py-3">Name</th>
                 <th className="px-4 py-3">Email</th>
@@ -56,36 +56,38 @@ export default async function AdminUsersPage() {
                 <th className="px-4 py-3">Joined</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {users.map((u) => {
                 const stat = statsMap.get(String(u._id)) ?? {
                   orderCount: 0,
                   totalSpent: 0,
                 };
                 return (
-                  <tr key={String(u._id)} className="hover:bg-slate-50">
-                    <td className="px-4 py-3 font-semibold text-slate-900">
+                  <tr key={String(u._id)} className="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                    <td className="px-4 py-3 font-semibold text-slate-900 dark:text-slate-100">
                       {u.name}
                     </td>
-                    <td className="px-4 py-3 text-slate-600">{u.email}</td>
+                    <td className="px-4 py-3 text-slate-600 dark:text-slate-400">
+                      {u.email}
+                    </td>
                     <td className="px-4 py-3">
                       <span
                         className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                           u.role === "ADMIN"
-                            ? "bg-indigo-100 text-indigo-800"
-                            : "bg-slate-100 text-slate-700"
+                            ? "bg-indigo-100 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300"
+                            : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300"
                         }`}
                       >
                         {u.role}
                       </span>
                     </td>
-                    <td className="px-4 py-3 font-semibold text-slate-900">
+                    <td className="px-4 py-3 font-semibold text-slate-900 dark:text-slate-100">
                       {stat.orderCount}
                     </td>
-                    <td className="px-4 py-3 text-slate-700">
+                    <td className="px-4 py-3 text-slate-700 dark:text-slate-300">
                       {formatCurrency(stat.totalSpent)}
                     </td>
-                    <td className="px-4 py-3 text-xs text-slate-500">
+                    <td className="px-4 py-3 text-xs text-slate-500 dark:text-slate-400">
                       {u.createdAt ? formatDate(u.createdAt) : "—"}
                     </td>
                   </tr>

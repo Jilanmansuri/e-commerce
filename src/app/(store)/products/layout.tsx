@@ -8,15 +8,7 @@ import {
 async function ProductFilterSidebar() {
   const { categories, brands } = await getCachedFilterMetadata();
 
-  return (
-    <Suspense
-      fallback={
-        <div className="h-96 rounded-2xl border border-slate-200 bg-white animate-pulse" />
-      }
-    >
-      <ProductPriceAndBrandFilter categories={categories} brands={brands} />
-    </Suspense>
-  );
+  return <ProductPriceAndBrandFilter categories={categories} brands={brands} />;
 }
 
 export default function ProductsLayout({ children }: { children: ReactNode }) {
@@ -25,7 +17,13 @@ export default function ProductsLayout({ children }: { children: ReactNode }) {
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         <div className="lg:col-span-3">
           <MobileFilterShell>
-            <ProductFilterSidebar />
+            <Suspense
+              fallback={
+                <div className="h-96 rounded-2xl border border-slate-200 bg-white animate-pulse" />
+              }
+            >
+              <ProductFilterSidebar />
+            </Suspense>
           </MobileFilterShell>
         </div>
         <div className="lg:col-span-9">{children}</div>

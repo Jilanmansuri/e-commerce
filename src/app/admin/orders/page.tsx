@@ -53,10 +53,10 @@ export default async function AdminOrdersPage({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900">
+          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">
             Order Management
           </h1>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Review orders and advance statuses through the state machine.
           </p>
         </div>
@@ -71,12 +71,12 @@ export default async function AdminOrdersPage({
               defaultValue={search}
               placeholder="Order # or customer email..."
               aria-label="Search orders"
-              className="rounded-xl border border-slate-200 bg-white pl-9 pr-3 py-2 text-sm focus:border-indigo-500 focus:outline-none w-64"
+              className="rounded-xl border border-slate-200 bg-white pl-9 pr-3 py-2 text-sm focus:border-indigo-500 focus:outline-none w-64 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
             />
           </div>
           <button
             type="submit"
-            className="rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800"
+            className="rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-500"
           >
             Search
           </button>
@@ -93,7 +93,7 @@ export default async function AdminOrdersPage({
               className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors ${
                 isCurrent
                   ? "bg-indigo-600 text-white"
-                  : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                  : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
               }`}
             >
               {tab.label}
@@ -102,15 +102,15 @@ export default async function AdminOrdersPage({
         })}
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden">
+      <div className="rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden dark:border-slate-800 dark:bg-slate-900">
         {result.orders.length === 0 ? (
-          <div className="p-12 text-center text-sm text-slate-500">
+          <div className="p-12 text-center text-sm text-slate-500 dark:text-slate-400">
             No orders found for status <strong>{activeStatus}</strong>.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
+              <thead className="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500 dark:bg-slate-800/60 dark:border-slate-800 dark:text-slate-400">
                 <tr>
                   <th className="px-4 py-3">Order #</th>
                   <th className="px-4 py-3">Customer</th>
@@ -121,7 +121,7 @@ export default async function AdminOrdersPage({
                   <th className="px-4 py-3 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 {result.orders.map((order) => {
                   const customer =
                     typeof order.user === "object"
@@ -132,21 +132,25 @@ export default async function AdminOrdersPage({
                     0
                   );
                   return (
-                    <tr key={order._id} className="hover:bg-slate-50">
-                      <td className="px-4 py-3 font-mono font-bold text-slate-900">
+                    <tr key={order._id} className="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                      <td className="px-4 py-3 font-mono font-bold text-slate-900 dark:text-slate-100">
                         {order.orderNumber}
                       </td>
                       <td className="px-4 py-3">
-                        <p className="font-semibold text-slate-900">
+                        <p className="font-semibold text-slate-900 dark:text-slate-100">
                           {customer.name}
                         </p>
-                        <p className="text-xs text-slate-500">{customer.email}</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">
+                          {customer.email}
+                        </p>
                       </td>
-                      <td className="px-4 py-3 text-xs text-slate-500">
+                      <td className="px-4 py-3 text-xs text-slate-500 dark:text-slate-400">
                         {formatDate(order.createdAt)}
                       </td>
-                      <td className="px-4 py-3 text-slate-700">{itemCount}</td>
-                      <td className="px-4 py-3 font-bold text-slate-900">
+                      <td className="px-4 py-3 text-slate-700 dark:text-slate-300">
+                        {itemCount}
+                      </td>
+                      <td className="px-4 py-3 font-bold text-slate-900 dark:text-slate-100">
                         {formatCurrency(order.total)}
                       </td>
                       <td className="px-4 py-3">
@@ -155,7 +159,7 @@ export default async function AdminOrdersPage({
                       <td className="px-4 py-3 text-right">
                         <Link
                           href={`/admin/orders/${order._id}`}
-                          className="rounded-lg bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-100"
+                          className="rounded-lg bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-950"
                         >
                           Manage
                         </Link>
@@ -179,7 +183,7 @@ export default async function AdminOrdersPage({
                 className={`rounded-lg px-3.5 py-2 text-xs font-semibold ${
                   p === result.page
                     ? "bg-indigo-600 text-white"
-                    : "border border-slate-200 bg-white text-slate-700"
+                    : "border border-slate-200 bg-white text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
                 }`}
               >
                 {p}

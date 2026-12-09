@@ -73,7 +73,7 @@ async function seed() {
           numReviews: 0,
         },
       },
-      { upsert: true, new: true }
+      { upsert: true, returnDocument: "after" }
     );
     seededProducts.push(doc);
   }

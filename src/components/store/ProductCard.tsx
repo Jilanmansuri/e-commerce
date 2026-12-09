@@ -11,7 +11,7 @@ export function ProductCard({ product }: { product: ProductDTO }) {
   const imageSrc = product.images[0] || "/images/logo.svg";
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition-all hover:-translate-y-0.5 hover:shadow-md">
+    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition-all hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
       <div className="absolute right-3 top-3 z-10">
         <WishlistButton productId={product._id} productName={product.name} />
       </div>
@@ -19,7 +19,7 @@ export function ProductCard({ product }: { product: ProductDTO }) {
       <Link
         href={`/products/${product._id}`}
         prefetch={true}
-        className="relative aspect-square w-full overflow-hidden bg-slate-50"
+        className="relative aspect-square w-full overflow-hidden bg-slate-50 dark:bg-slate-800"
       >
         <Image
           src={imageSrc}
@@ -41,8 +41,8 @@ export function ProductCard({ product }: { product: ProductDTO }) {
       </Link>
 
       <div className="flex flex-1 flex-col p-4">
-        <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
-          <span className="font-medium uppercase tracking-wide text-indigo-600">
+        <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+          <span className="font-medium uppercase tracking-wide text-indigo-600 dark:text-indigo-400">
             {product.brand}
           </span>
           <span className="capitalize">{product.subCategory}</span>
@@ -51,7 +51,7 @@ export function ProductCard({ product }: { product: ProductDTO }) {
         <Link
           href={`/products/${product._id}`}
           prefetch={true}
-          className="mt-1.5 line-clamp-2 text-sm font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors"
+          className="mt-1.5 line-clamp-2 text-sm font-semibold text-slate-900 group-hover:text-indigo-600 dark:text-slate-100 dark:group-hover:text-indigo-400 transition-colors"
         >
           {product.name}
         </Link>
@@ -61,13 +61,13 @@ export function ProductCard({ product }: { product: ProductDTO }) {
         </div>
 
         <div className="mt-auto pt-4 flex items-center justify-between">
-          <span className="text-lg font-bold text-slate-900">
+          <span className="text-lg font-bold text-slate-900 dark:text-slate-100">
             {formatCurrency(product.price)}
           </span>
           <Link
             href={`/products/${product._id}`}
             prefetch={true}
-            className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-600 transition-colors"
+            className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-600 dark:bg-indigo-600 dark:hover:bg-indigo-500 transition-colors"
           >
             View
           </Link>

@@ -19,7 +19,7 @@ if (!globalThis.mongooseCache) {
 }
 
 export async function connectToDatabase(): Promise<typeof mongoose> {
-  const mongoUri = process.env.MONGODB_URI;
+  const mongoUri = process.env.MONGODB_URI?.trim();
   if (!mongoUri) {
     throw new Error("MONGODB_URI environment variable is not defined.");
   }
@@ -31,6 +31,8 @@ export async function connectToDatabase(): Promise<typeof mongoose> {
   if (!cached.promise) {
     cached.promise = mongoose.connect(mongoUri, {
       bufferCommands: false,
+      serverSelectionTimeoutMS: 8000,
+      maxPoolSize: 10,
     });
   }
 

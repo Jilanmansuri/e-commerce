@@ -13,17 +13,17 @@ export default function AdminNewProductPage() {
     <div className="space-y-6">
       <Link
         href="/admin/products"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-indigo-600"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to Products
       </Link>
 
       <div>
-        <h1 className="text-2xl font-extrabold text-slate-900">
+        <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">
           Add New Product
         </h1>
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-slate-500 dark:text-slate-400">
           Validated with React Hook Form + shared Zod schema.
         </p>
       </div>

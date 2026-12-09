@@ -126,7 +126,7 @@ export function DeleteProductButton({
         <button
           type="button"
           onClick={() => setConfirming(false)}
-          className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
+          className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
         >
           No
         </button>
@@ -139,7 +139,7 @@ export function DeleteProductButton({
       type="button"
       onClick={() => setConfirming(true)}
       aria-label={`Delete ${productName}`}
-      className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium text-rose-600 hover:bg-rose-50"
+      className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/60"
     >
       <Trash2 className="h-3.5 w-3.5" />
       Delete
@@ -206,11 +206,11 @@ export function AdminProductForm({
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-5 max-w-3xl"
+      className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-5 max-w-3xl dark:border-slate-800 dark:bg-slate-900"
     >
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="sm:col-span-2">
-          <label htmlFor="prod-name" className="block text-sm font-medium text-slate-700 mb-1">
+          <label htmlFor="prod-name" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
             Product Name
           </label>
           <input
@@ -218,17 +218,17 @@ export function AdminProductForm({
             type="text"
             {...register("name")}
             aria-describedby={errors.name ? "prod-name-err" : undefined}
-            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
           />
           {errors.name && (
-            <p id="prod-name-err" role="alert" className="mt-1 text-xs text-rose-600">
+            <p id="prod-name-err" role="alert" className="mt-1 text-xs text-rose-600 dark:text-rose-400">
               {errors.name.message}
             </p>
           )}
         </div>
 
         <div>
-          <label htmlFor="prod-brand" className="block text-sm font-medium text-slate-700 mb-1">
+          <label htmlFor="prod-brand" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
             Brand
           </label>
           <input
@@ -236,17 +236,17 @@ export function AdminProductForm({
             type="text"
             {...register("brand")}
             aria-describedby={errors.brand ? "prod-brand-err" : undefined}
-            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
           />
           {errors.brand && (
-            <p id="prod-brand-err" role="alert" className="mt-1 text-xs text-rose-600">
+            <p id="prod-brand-err" role="alert" className="mt-1 text-xs text-rose-600 dark:text-rose-400">
               {errors.brand.message}
             </p>
           )}
         </div>
 
         <div>
-          <label htmlFor="prod-price" className="block text-sm font-medium text-slate-700 mb-1">
+          <label htmlFor="prod-price" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
             Price (INR)
           </label>
           <input
@@ -255,17 +255,17 @@ export function AdminProductForm({
             min={1}
             {...register("price")}
             aria-describedby={errors.price ? "prod-price-err" : undefined}
-            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
           />
           {errors.price && (
-            <p id="prod-price-err" role="alert" className="mt-1 text-xs text-rose-600">
+            <p id="prod-price-err" role="alert" className="mt-1 text-xs text-rose-600 dark:text-rose-400">
               {errors.price.message}
             </p>
           )}
         </div>
 
         <div>
-          <label htmlFor="prod-category" className="block text-sm font-medium text-slate-700 mb-1">
+          <label htmlFor="prod-category" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
             Category
           </label>
           <input
@@ -274,17 +274,17 @@ export function AdminProductForm({
             placeholder="electronics, fashion, home, accessories"
             {...register("category")}
             aria-describedby={errors.category ? "prod-cat-err" : undefined}
-            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
           />
           {errors.category && (
-            <p id="prod-cat-err" role="alert" className="mt-1 text-xs text-rose-600">
+            <p id="prod-cat-err" role="alert" className="mt-1 text-xs text-rose-600 dark:text-rose-400">
               {errors.category.message}
             </p>
           )}
         </div>
 
         <div>
-          <label htmlFor="prod-subcategory" className="block text-sm font-medium text-slate-700 mb-1">
+          <label htmlFor="prod-subcategory" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
             Sub-category
           </label>
           <input
@@ -293,17 +293,17 @@ export function AdminProductForm({
             placeholder="mobile, laptops, audio, footwear..."
             {...register("subCategory")}
             aria-describedby={errors.subCategory ? "prod-subcat-err" : undefined}
-            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
           />
           {errors.subCategory && (
-            <p id="prod-subcat-err" role="alert" className="mt-1 text-xs text-rose-600">
+            <p id="prod-subcat-err" role="alert" className="mt-1 text-xs text-rose-600 dark:text-rose-400">
               {errors.subCategory.message}
             </p>
           )}
         </div>
 
         <div>
-          <label htmlFor="prod-stock" className="block text-sm font-medium text-slate-700 mb-1">
+          <label htmlFor="prod-stock" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
             Stock Quantity
           </label>
           <input
@@ -312,17 +312,17 @@ export function AdminProductForm({
             min={0}
             {...register("stock")}
             aria-describedby={errors.stock ? "prod-stock-err" : undefined}
-            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
           />
           {errors.stock && (
-            <p id="prod-stock-err" role="alert" className="mt-1 text-xs text-rose-600">
+            <p id="prod-stock-err" role="alert" className="mt-1 text-xs text-rose-600 dark:text-rose-400">
               {errors.stock.message}
             </p>
           )}
         </div>
 
         <div>
-          <label htmlFor="prod-variants" className="block text-sm font-medium text-slate-700 mb-1">
+          <label htmlFor="prod-variants" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
             Variants (comma-separated)
           </label>
           <input
@@ -331,10 +331,10 @@ export function AdminProductForm({
             placeholder="128GB / Black, 256GB / Silver"
             {...register("variantsText")}
             aria-describedby={errors.variantsText ? "prod-variants-err" : undefined}
-            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
           />
           {errors.variantsText && (
-            <p id="prod-variants-err" role="alert" className="mt-1 text-xs text-rose-600">
+            <p id="prod-variants-err" role="alert" className="mt-1 text-xs text-rose-600 dark:text-rose-400">
               {errors.variantsText.message}
             </p>
           )}
@@ -342,7 +342,7 @@ export function AdminProductForm({
       </div>
 
       <div>
-        <label htmlFor="prod-images" className="block text-sm font-medium text-slate-700 mb-1">
+        <label htmlFor="prod-images" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
           Image URLs (one per line or comma-separated)
         </label>
         <textarea
@@ -350,17 +350,17 @@ export function AdminProductForm({
           rows={2}
           {...register("imagesText")}
           aria-describedby={errors.imagesText ? "prod-images-err" : undefined}
-          className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-mono focus:border-indigo-500 focus:outline-none"
+          className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-mono focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
         />
         {errors.imagesText && (
-          <p id="prod-images-err" role="alert" className="mt-1 text-xs text-rose-600">
+          <p id="prod-images-err" role="alert" className="mt-1 text-xs text-rose-600 dark:text-rose-400">
             {errors.imagesText.message}
           </p>
         )}
       </div>
 
       <div>
-        <label htmlFor="prod-description" className="block text-sm font-medium text-slate-700 mb-1">
+        <label htmlFor="prod-description" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
           Description
         </label>
         <textarea
@@ -368,17 +368,17 @@ export function AdminProductForm({
           rows={4}
           {...register("description")}
           aria-describedby={errors.description ? "prod-desc-err" : undefined}
-          className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+          className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
         />
         {errors.description && (
-          <p id="prod-desc-err" role="alert" className="mt-1 text-xs text-rose-600">
+          <p id="prod-desc-err" role="alert" className="mt-1 text-xs text-rose-600 dark:text-rose-400">
             {errors.description.message}
           </p>
         )}
       </div>
 
       <div className="flex flex-wrap gap-6">
-        <label className="inline-flex items-center gap-2 text-sm font-medium text-slate-700 cursor-pointer">
+        <label className="inline-flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-300 cursor-pointer">
           <input
             type="checkbox"
             {...register("isFeatured")}
@@ -387,7 +387,7 @@ export function AdminProductForm({
           Featured on Home Page
         </label>
 
-        <label className="inline-flex items-center gap-2 text-sm font-medium text-slate-700 cursor-pointer">
+        <label className="inline-flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-300 cursor-pointer">
           <input
             type="checkbox"
             {...register("isActive")}
@@ -398,7 +398,7 @@ export function AdminProductForm({
       </div>
 
       {serverError && (
-        <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm font-medium text-rose-700">
+        <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm font-medium text-rose-700 dark:border-rose-900 dark:bg-rose-950/60 dark:text-rose-300">
           {serverError}
         </p>
       )}
@@ -413,7 +413,7 @@ export function AdminProductForm({
         </button>
         <Link
           href="/admin/products"
-          className="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+          className="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
         >
           Cancel
         </Link>

@@ -43,7 +43,7 @@ export default function RegisterPage({
       <main className="flex-1 flex items-center justify-center px-4 py-12">
         <Suspense
           fallback={
-            <div className="w-full max-w-md h-[460px] rounded-3xl border border-slate-200 bg-white animate-pulse" />
+            <div className="w-full max-w-md h-[460px] rounded-3xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 animate-pulse" />
           }
         >
           <RegisterContent searchParams={searchParams} />

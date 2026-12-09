@@ -31,17 +31,17 @@ export default async function OrderSuccessPage({
   }
 
   return (
-    <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-xs space-y-6">
+    <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-xs space-y-6 dark:border-slate-800 dark:bg-slate-900">
       <ClearCartOnMount />
 
-      <div className="text-center space-y-3 border-b border-slate-100 pb-6">
+      <div className="text-center space-y-3 border-b border-slate-100 dark:border-slate-800 pb-6">
         <CheckCircle2 className="mx-auto h-14 w-14 text-emerald-500" />
-        <h1 className="text-3xl font-extrabold text-slate-900">
+        <h1 className="text-3xl font-extrabold text-slate-900 dark:text-slate-100">
           Order Placed Successfully!
         </h1>
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-slate-600 dark:text-slate-400">
           Order Number:{" "}
-          <span className="font-mono font-bold text-slate-900">
+          <span className="font-mono font-bold text-slate-900 dark:text-slate-100">
             {order.orderNumber}
           </span>
         </p>
@@ -52,48 +52,50 @@ export default async function OrderSuccessPage({
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div className="space-y-3">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500">
+          <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Items Ordered
           </h2>
-          <ul className="divide-y divide-slate-100 rounded-xl border border-slate-100">
+          <ul className="divide-y divide-slate-100 rounded-xl border border-slate-100 dark:divide-slate-800 dark:border-slate-800">
             {order.items.map((item, idx) => (
               <li
                 key={`${item.product}-${idx}`}
                 className="flex items-center justify-between gap-3 p-3 text-sm"
               >
                 <div>
-                  <p className="font-semibold text-slate-900">{item.name}</p>
-                  <p className="text-xs text-slate-500">
+                  <p className="font-semibold text-slate-900 dark:text-slate-100">
+                    {item.name}
+                  </p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     {item.variant} × {item.quantity}
                   </p>
                 </div>
-                <span className="font-bold text-slate-900">
+                <span className="font-bold text-slate-900 dark:text-slate-100">
                   {formatCurrency(item.price * item.quantity)}
                 </span>
               </li>
             ))}
           </ul>
-          <div className="flex justify-between text-base font-extrabold text-slate-900 pt-2">
+          <div className="flex justify-between text-base font-extrabold text-slate-900 dark:text-slate-100 pt-2">
             <span>Total (Cash on Delivery)</span>
             <span>{formatCurrency(order.total)}</span>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-100 bg-slate-50 p-5 space-y-2">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500">
+        <div className="rounded-2xl border border-slate-100 bg-slate-50 p-5 space-y-2 dark:border-slate-800 dark:bg-slate-800/60">
+          <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Delivery Address
           </h2>
-          <p className="text-sm font-bold text-slate-900">
+          <p className="text-sm font-bold text-slate-900 dark:text-slate-100">
             {order.shippingAddress.fullName}
           </p>
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-slate-600 dark:text-slate-300">
             {order.shippingAddress.addressLine}
           </p>
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-slate-600 dark:text-slate-300">
             {order.shippingAddress.city}, {order.shippingAddress.state} —{" "}
             {order.shippingAddress.pincode}
           </p>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
             Phone: {order.shippingAddress.phone}
           </p>
         </div>
@@ -108,7 +110,7 @@ export default async function OrderSuccessPage({
         </Link>
         <Link
           href="/products"
-          className="rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+          className="rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
         >
           Continue Shopping
         </Link>

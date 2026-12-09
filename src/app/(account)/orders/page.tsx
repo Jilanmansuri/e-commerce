@@ -40,8 +40,10 @@ export default async function MyOrdersPage({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-extrabold text-slate-900">My Orders</h1>
-          <p className="text-sm text-slate-500 mt-1">
+          <h1 className="text-3xl font-extrabold text-slate-900 dark:text-slate-100">
+            My Orders
+          </h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
             Track deliveries, cancel pending orders, or request returns.
           </p>
         </div>
@@ -57,7 +59,7 @@ export default async function MyOrdersPage({
               className={`rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
                 isCurrent
                   ? "bg-indigo-600 text-white"
-                  : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                  : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
               }`}
             >
               {f.label}
@@ -67,10 +69,12 @@ export default async function MyOrdersPage({
       </div>
 
       {orders.length === 0 ? (
-        <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-12 text-center space-y-3">
-          <Package className="mx-auto h-10 w-10 text-slate-300" />
-          <p className="text-base font-bold text-slate-800">No orders found</p>
-          <p className="text-sm text-slate-500">
+        <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-12 text-center space-y-3 dark:border-slate-700 dark:bg-slate-900">
+          <Package className="mx-auto h-10 w-10 text-slate-300 dark:text-slate-600" />
+          <p className="text-base font-bold text-slate-800 dark:text-slate-200">
+            No orders found
+          </p>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             {activeFilter === "ALL"
               ? "You haven't placed any orders yet."
               : `No orders in the ${activeFilter.toLowerCase()} filter.`}
@@ -93,14 +97,14 @@ export default async function MyOrdersPage({
               <Link
                 key={order._id}
                 href={`/orders/${order._id}`}
-                className="block rounded-2xl border border-slate-200 bg-white p-5 shadow-xs hover:border-indigo-300 transition-all"
+                className="block rounded-2xl border border-slate-200 bg-white p-5 shadow-xs hover:border-indigo-300 transition-all dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-500"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <p className="text-base font-bold text-slate-900">
+                    <p className="text-base font-bold text-slate-900 dark:text-slate-100">
                       {order.orderNumber}
                     </p>
-                    <p className="text-xs text-slate-500 mt-0.5">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                       Placed on {formatDate(order.createdAt)} • {totalItems}{" "}
                       {totalItems === 1 ? "item" : "items"}
                     </p>
@@ -108,7 +112,7 @@ export default async function MyOrdersPage({
 
                   <div className="flex items-center gap-4">
                     <OrderStatusBadge status={order.status} />
-                    <span className="text-base font-extrabold text-slate-900">
+                    <span className="text-base font-extrabold text-slate-900 dark:text-slate-100">
                       {formatCurrency(order.total)}
                     </span>
                   </div>

@@ -27,7 +27,7 @@ async function RelatedProducts({
 
   return (
     <section className="space-y-5" aria-labelledby="related-heading">
-      <h2 id="related-heading" className="text-xl font-bold text-slate-900">
+      <h2 id="related-heading" className="text-xl font-bold text-slate-900 dark:text-slate-100">
         Related Products
       </h2>
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -84,31 +84,31 @@ async function ProductDetailContent({
         <BackButton label="Back" />
         <nav
           aria-label="Breadcrumb"
-          className="text-xs text-slate-500 flex items-center gap-1.5"
+          className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5"
         >
-          <Link href="/products" className="hover:text-indigo-600">
+          <Link href="/products" className="hover:text-indigo-600 dark:hover:text-indigo-400">
             Products
           </Link>
           <span>/</span>
           <Link
             href={`/categories/${product.category}`}
-            className="capitalize hover:text-indigo-600"
+            className="capitalize hover:text-indigo-600 dark:hover:text-indigo-400"
           >
             {product.category}
           </Link>
           <span>/</span>
           <Link
             href={`/categories/${product.category}/${product.subCategory}`}
-            className="capitalize hover:text-indigo-600"
+            className="capitalize hover:text-indigo-600 dark:hover:text-indigo-400"
           >
             {product.subCategory}
           </Link>
         </nav>
       </div>
 
-      <div className="grid grid-cols-1 gap-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-xs md:grid-cols-12 md:p-8">
+      <div className="grid grid-cols-1 gap-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-xs md:grid-cols-12 md:p-8 dark:border-slate-800 dark:bg-slate-900">
         <div className="md:col-span-5 space-y-3">
-          <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-slate-100 bg-slate-50">
+          <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-slate-100 bg-slate-50 dark:border-slate-800 dark:bg-slate-800">
             <Image
               src={mainImage}
               alt={product.name}
@@ -123,7 +123,7 @@ async function ProductDetailContent({
               {product.images.slice(1, 5).map((img, i) => (
                 <div
                   key={`${img}-${i}`}
-                  className="relative aspect-square overflow-hidden rounded-xl border border-slate-200 bg-slate-50"
+                  className="relative aspect-square overflow-hidden rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-800"
                 >
                   <Image
                     src={img}
@@ -141,14 +141,14 @@ async function ProductDetailContent({
         <div className="md:col-span-7 flex flex-col justify-between space-y-6">
           <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-indigo-700">
+              <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
                 {product.brand}
               </span>
               <span
                 className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold ${
                   inStock
-                    ? "bg-emerald-50 text-emerald-700"
-                    : "bg-rose-50 text-rose-700"
+                    ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"
+                    : "bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300"
                 }`}
               >
                 {inStock ? (
@@ -162,7 +162,7 @@ async function ProductDetailContent({
               </span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100 leading-tight">
               {product.name}
             </h1>
 
@@ -173,15 +173,15 @@ async function ProductDetailContent({
             />
 
             <div className="pt-1">
-              <p className="text-3xl font-extrabold text-slate-900">
+              <p className="text-3xl font-extrabold text-slate-900 dark:text-slate-100">
                 {formatCurrency(product.price)}
               </p>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                 Inclusive of all taxes • Cash on Delivery available
               </p>
             </div>
 
-            <p className="text-sm leading-relaxed text-slate-600 border-t border-slate-100 pt-4">
+            <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300 border-t border-slate-100 dark:border-slate-800 pt-4">
               {product.description}
             </p>
 
@@ -190,17 +190,17 @@ async function ProductDetailContent({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 border-t border-slate-100 pt-5 sm:grid-cols-3 text-xs text-slate-600">
+          <div className="grid grid-cols-1 gap-3 border-t border-slate-100 dark:border-slate-800 pt-5 sm:grid-cols-3 text-xs text-slate-600 dark:text-slate-400">
             <div className="flex items-center gap-2">
-              <Truck className="h-4 w-4 text-indigo-600 shrink-0" />
+              <Truck className="h-4 w-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
               <span>Free delivery over ₹999</span>
             </div>
             <div className="flex items-center gap-2">
-              <PackageCheck className="h-4 w-4 text-indigo-600 shrink-0" />
+              <PackageCheck className="h-4 w-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
               <span>Cash on Delivery</span>
             </div>
             <div className="flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-indigo-600 shrink-0" />
+              <ShieldCheck className="h-4 w-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
               <span>7-Day Easy Return</span>
             </div>
           </div>
@@ -210,7 +210,7 @@ async function ProductDetailContent({
       {/* Suspense boundary 1: Customer Reviews */}
       <Suspense
         fallback={
-          <div className="h-48 rounded-2xl border border-slate-200 bg-white p-6 animate-pulse" />
+          <div className="h-48 rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 p-6 animate-pulse" />
         }
       >
         <ReviewsSection productId={product._id} />
@@ -219,7 +219,7 @@ async function ProductDetailContent({
       {/* Suspense boundary 2: Related Products */}
       <Suspense
         fallback={
-          <div className="h-64 rounded-2xl border border-slate-200 bg-white p-6 animate-pulse" />
+          <div className="h-64 rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 p-6 animate-pulse" />
         }
       >
         <RelatedProducts
@@ -239,7 +239,7 @@ export default function ProductDetailPage({
   return (
     <Suspense
       fallback={
-        <div className="h-96 rounded-3xl border border-slate-200 bg-white animate-pulse" />
+        <div className="h-96 rounded-3xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 animate-pulse" />
       }
     >
       <ProductDetailContent params={params} />

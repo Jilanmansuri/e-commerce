@@ -9,13 +9,16 @@ import {
   Heart,
   LogOut,
   Menu,
+  Moon,
   Package,
   Search,
   ShieldCheck,
   ShoppingBag,
+  Sun,
   User,
   X,
 } from "lucide-react";
+import { useTheme } from "@/components/Providers";
 import { useCartStore } from "@/lib/stores/cart.store";
 import { useWishlistStore } from "@/lib/stores/wishlist.store";
 
@@ -26,6 +29,29 @@ const NAV_ITEMS = [
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
+
+export function ThemeToggle() {
+  const { resolvedTheme, mounted, toggleTheme } = useTheme();
+  const isDark = mounted && resolvedTheme === "dark";
+
+  return (
+    <button
+      type="button"
+      onClick={toggleTheme}
+      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      className="p-2 rounded-lg text-slate-600 hover:text-indigo-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-sky-400 dark:hover:bg-slate-800 transition-colors"
+    >
+      {!mounted ? (
+        <Sun className="h-5 w-5 opacity-70" />
+      ) : isDark ? (
+        <Sun className="h-5 w-5 text-amber-400" />
+      ) : (
+        <Moon className="h-5 w-5" />
+      )}
+    </button>
+  );
+}
 
 export function NavbarLinks({ mobile = false }: { mobile?: boolean }) {
   const pathname = usePathname();
@@ -44,8 +70,8 @@ export function NavbarLinks({ mobile = false }: { mobile?: boolean }) {
             href={item.href}
             className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
               isActive
-                ? "bg-indigo-50 text-indigo-700 font-semibold"
-                : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                ? "bg-indigo-50 text-indigo-700 font-semibold dark:bg-indigo-950/60 dark:text-indigo-300"
+                : "text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800"
             }`}
           >
             {item.label}
@@ -68,11 +94,11 @@ export function NavbarCartBadge() {
   const wishCount = wishHydrated ? wishlistIds.length : 0;
 
   return (
-    <div className="flex items-center gap-1.5">
+    <div className="flex items-center gap-1">
       <Link
         href="/wishlist"
         aria-label="Wishlist"
-        className="relative p-2 rounded-lg text-slate-600 hover:text-indigo-600 hover:bg-slate-100 transition-colors"
+        className="relative p-2 rounded-lg text-slate-600 hover:text-indigo-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-indigo-400 dark:hover:bg-slate-800 transition-colors"
       >
         <Heart className="h-5 w-5" />
         {wishHydrated && wishCount > 0 && (
@@ -85,7 +111,7 @@ export function NavbarCartBadge() {
       <Link
         href="/cart"
         aria-label="Shopping Cart"
-        className="relative p-2 rounded-lg text-slate-600 hover:text-indigo-600 hover:bg-slate-100 transition-colors"
+        className="relative p-2 rounded-lg text-slate-600 hover:text-indigo-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-indigo-400 dark:hover:bg-slate-800 transition-colors"
       >
         <ShoppingBag className="h-5 w-5" />
         {cartHydrated && cartCount > 0 && (
@@ -117,7 +143,9 @@ export function NavbarUserMenu() {
   }, []);
 
   if (status === "loading") {
-    return <div className="h-9 w-24 rounded-lg bg-slate-100 animate-pulse" />;
+    return (
+      <div className="h-9 w-24 rounded-lg bg-slate-100 dark:bg-slate-800 animate-pulse" />
+    );
   }
 
   if (!session?.user) {
@@ -125,7 +153,7 @@ export function NavbarUserMenu() {
       <div className="flex items-center gap-2">
         <Link
           href="/login"
-          className="px-3 py-1.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 transition-colors"
+          className="px-3 py-1.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800 transition-colors"
         >
           Login
         </Link>
@@ -154,9 +182,9 @@ export function NavbarUserMenu() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-haspopup="menu"
-        className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors"
+        className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors"
       >
-        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-700">
+        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-700 dark:bg-indigo-900 dark:text-indigo-200">
           {session.user.name?.charAt(0).toUpperCase() ?? "U"}
         </span>
         <span className="hidden sm:inline max-w-[110px] truncate">
@@ -168,20 +196,20 @@ export function NavbarUserMenu() {
       {open && (
         <div
           role="menu"
-          className="absolute right-0 mt-2 w-56 rounded-xl border border-slate-200 bg-white py-1.5 shadow-lg z-50"
+          className="absolute right-0 mt-2 w-56 rounded-xl border border-slate-200 bg-white py-1.5 shadow-lg dark:border-slate-700 dark:bg-slate-900 z-50"
         >
-          <div className="px-3 py-2 border-b border-slate-100">
-            <p className="text-xs font-semibold text-slate-900 truncate">
+          <div className="px-3 py-2 border-b border-slate-100 dark:border-slate-800">
+            <p className="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">
               {session.user.name}
             </p>
-            <p className="text-xs text-slate-500 truncate">
+            <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
               {session.user.email}
             </p>
           </div>
           <Link
             href="/account"
             onClick={() => setOpen(false)}
-            className="flex items-center gap-2.5 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50"
+            className="flex items-center gap-2.5 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"
           >
             <User className="h-4 w-4 text-slate-400" />
             Profile
@@ -189,7 +217,7 @@ export function NavbarUserMenu() {
           <Link
             href="/orders"
             onClick={() => setOpen(false)}
-            className="flex items-center gap-2.5 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50"
+            className="flex items-center gap-2.5 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"
           >
             <Package className="h-4 w-4 text-slate-400" />
             My Orders
@@ -197,7 +225,7 @@ export function NavbarUserMenu() {
           <Link
             href="/wishlist"
             onClick={() => setOpen(false)}
-            className="flex items-center gap-2.5 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50"
+            className="flex items-center gap-2.5 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"
           >
             <Heart className="h-4 w-4 text-slate-400" />
             Wishlist
@@ -206,17 +234,17 @@ export function NavbarUserMenu() {
             <Link
               href="/admin"
               onClick={() => setOpen(false)}
-              className="flex items-center gap-2.5 px-3 py-2 text-sm font-semibold text-indigo-700 bg-indigo-50/70 hover:bg-indigo-50"
+              className="flex items-center gap-2.5 px-3 py-2 text-sm font-semibold text-indigo-700 bg-indigo-50/70 hover:bg-indigo-50 dark:text-indigo-300 dark:bg-indigo-950/50 dark:hover:bg-indigo-950"
             >
-              <ShieldCheck className="h-4 w-4 text-indigo-600" />
+              <ShieldCheck className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
               Admin Panel
             </Link>
           )}
-          <div className="my-1 border-t border-slate-100" />
+          <div className="my-1 border-t border-slate-100 dark:border-slate-800" />
           <button
             type="button"
             onClick={handleLogout}
-            className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-sm text-rose-600 hover:bg-rose-50"
+            className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-sm text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/50"
           >
             <LogOut className="h-4 w-4" />
             Logout
@@ -252,7 +280,7 @@ export function NavbarMobileControls() {
           onChange={(e) => setSearchTerm(e.target.value)}
           placeholder="Search products..."
           aria-label="Search products"
-          className="w-full rounded-lg border border-slate-200 bg-slate-50 pl-9 pr-3 py-1.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none"
+          className="w-full rounded-lg border border-slate-200 bg-slate-50 pl-9 pr-3 py-1.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:bg-slate-800"
         />
       </form>
 
@@ -261,13 +289,13 @@ export function NavbarMobileControls() {
         onClick={() => setOpen((v) => !v)}
         aria-label="Toggle navigation menu"
         aria-expanded={open}
-        className="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100"
+        className="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
       >
         {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
       </button>
 
       {open && (
-        <div className="md:hidden absolute top-16 inset-x-0 border-b border-slate-200 bg-white px-4 py-4 shadow-md z-40">
+        <div className="md:hidden absolute top-16 inset-x-0 border-b border-slate-200 bg-white px-4 py-4 shadow-md dark:border-slate-800 dark:bg-slate-900 z-40">
           <form onSubmit={handleSearch} className="mb-3 relative">
             <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none" />
             <input
@@ -276,7 +304,7 @@ export function NavbarMobileControls() {
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search products..."
               aria-label="Search products mobile"
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 pl-9 pr-3 py-2 text-sm focus:border-indigo-500 focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-slate-200 bg-slate-50 pl-9 pr-3 py-2 text-sm text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-800"
             />
           </form>
           <NavbarLinks mobile />

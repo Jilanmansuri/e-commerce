@@ -18,7 +18,7 @@ export function BackButton({ label = "Back" }: { label?: string }) {
     <button
       type="button"
       onClick={() => router.back()}
-      className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors"
+      className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 transition-colors"
     >
       <ArrowLeft className="h-4 w-4" />
       {label}
@@ -59,8 +59,8 @@ export function WishlistButton({
         aria-pressed={active}
         className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-semibold transition-colors ${
           active
-            ? "border-rose-200 bg-rose-50 text-rose-600 hover:bg-rose-100"
-            : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+            ? "border-rose-200 bg-rose-50 text-rose-600 hover:bg-rose-100 dark:border-rose-900 dark:bg-rose-950/60 dark:text-rose-400"
+            : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
         }`}
       >
         <Heart className={`h-4 w-4 ${active ? "fill-rose-500 text-rose-500" : ""}`} />
@@ -81,8 +81,8 @@ export function WishlistButton({
       aria-pressed={active}
       className={`rounded-full p-2 border shadow-xs transition-colors ${
         active
-          ? "border-rose-200 bg-rose-50 text-rose-500 hover:bg-rose-100"
-          : "border-slate-200 bg-white/90 text-slate-500 hover:text-rose-500 hover:bg-white"
+          ? "border-rose-200 bg-rose-50 text-rose-500 hover:bg-rose-100 dark:border-rose-900 dark:bg-rose-950/80"
+          : "border-slate-200 bg-white/90 text-slate-500 hover:text-rose-500 hover:bg-white dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-300 dark:hover:bg-slate-800"
       }`}
     >
       <Heart className={`h-4 w-4 ${active ? "fill-rose-500" : ""}`} />
@@ -122,7 +122,7 @@ export function ProductActions({ product }: { product: ProductDTO }) {
   return (
     <div className="space-y-6">
       <div>
-        <span className="block text-sm font-semibold text-slate-900">
+        <span className="block text-sm font-semibold text-slate-900 dark:text-slate-100">
           Select Variant
         </span>
         <div className="mt-2.5 flex flex-wrap gap-2">
@@ -136,8 +136,8 @@ export function ProductActions({ product }: { product: ProductDTO }) {
                 aria-pressed={active}
                 className={`rounded-xl border px-3.5 py-2 text-sm font-medium transition-colors ${
                   active
-                    ? "border-indigo-600 bg-indigo-50 text-indigo-700"
-                    : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
+                    ? "border-indigo-600 bg-indigo-50 text-indigo-700 dark:border-indigo-500 dark:bg-indigo-950/60 dark:text-indigo-300"
+                    : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-600"
                 }`}
               >
                 {variant}
@@ -148,21 +148,21 @@ export function ProductActions({ product }: { product: ProductDTO }) {
       </div>
 
       <div>
-        <span className="block text-sm font-semibold text-slate-900">
+        <span className="block text-sm font-semibold text-slate-900 dark:text-slate-100">
           Quantity
         </span>
-        <div className="mt-2.5 inline-flex items-center rounded-xl border border-slate-200 bg-white">
+        <div className="mt-2.5 inline-flex items-center rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900">
           <button
             type="button"
             onClick={() => setQuantity((q) => Math.max(1, q - 1))}
             disabled={outOfStock || quantity <= 1}
             aria-label="Decrease quantity"
-            className="p-2.5 text-slate-600 hover:text-slate-900 disabled:opacity-40"
+            className="p-2.5 text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white disabled:opacity-40"
           >
             <Minus className="h-4 w-4" />
           </button>
           <span
-            className="w-12 text-center text-sm font-semibold text-slate-900"
+            className="w-12 text-center text-sm font-semibold text-slate-900 dark:text-slate-100"
             aria-live="polite"
           >
             {outOfStock ? 0 : quantity}
@@ -174,7 +174,7 @@ export function ProductActions({ product }: { product: ProductDTO }) {
             }
             disabled={outOfStock || quantity >= product.stock}
             aria-label="Increase quantity"
-            className="p-2.5 text-slate-600 hover:text-slate-900 disabled:opacity-40"
+            className="p-2.5 text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white disabled:opacity-40"
           >
             <Plus className="h-4 w-4" />
           </button>
@@ -186,7 +186,7 @@ export function ProductActions({ product }: { product: ProductDTO }) {
           type="button"
           onClick={handleAddToCart}
           disabled={outOfStock || adding}
-          className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-3.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-600 transition-colors shadow-xs"
+          className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-3.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-600 dark:disabled:bg-slate-800 dark:disabled:text-slate-500 transition-colors shadow-xs"
         >
           <ShoppingCart className="h-4 w-4" />
           {outOfStock ? "Out of Stock" : adding ? "Adding..." : "Add to Cart"}
@@ -214,7 +214,7 @@ export function WishlistGridClient({
 
   if (!hasHydrated) {
     return (
-      <div className="h-64 rounded-2xl border border-slate-200 bg-white animate-pulse" />
+      <div className="h-64 rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 animate-pulse" />
     );
   }
 
@@ -222,12 +222,12 @@ export function WishlistGridClient({
 
   if (displayed.length === 0) {
     return (
-      <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-12 text-center space-y-3">
-        <Heart className="mx-auto h-10 w-10 text-slate-300" />
-        <p className="text-base font-bold text-slate-800">
+      <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-12 text-center space-y-3 dark:border-slate-700 dark:bg-slate-900">
+        <Heart className="mx-auto h-10 w-10 text-slate-300 dark:text-slate-600" />
+        <p className="text-base font-bold text-slate-800 dark:text-slate-200">
           Your wishlist is empty
         </p>
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-slate-500 dark:text-slate-400">
           Tap the heart icon on any product to save it for later.
         </p>
         <Link
@@ -245,11 +245,11 @@ export function WishlistGridClient({
       {displayed.map((product) => (
         <div
           key={product._id}
-          className="flex flex-col rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-xs"
+          className="flex flex-col rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-xs dark:border-slate-800 dark:bg-slate-900"
         >
           <Link
             href={`/products/${product._id}`}
-            className="relative aspect-square bg-slate-50"
+            className="relative aspect-square bg-slate-50 dark:bg-slate-800"
           >
             <Image
               src={product.images[0] || "/images/logo.svg"}
@@ -262,16 +262,16 @@ export function WishlistGridClient({
 
           <div className="flex flex-1 flex-col p-4 space-y-3">
             <div>
-              <p className="text-xs font-semibold uppercase text-indigo-600">
+              <p className="text-xs font-semibold uppercase text-indigo-600 dark:text-indigo-400">
                 {product.brand}
               </p>
               <Link
                 href={`/products/${product._id}`}
-                className="text-sm font-bold text-slate-900 hover:text-indigo-600 line-clamp-1"
+                className="text-sm font-bold text-slate-900 hover:text-indigo-600 dark:text-slate-100 dark:hover:text-indigo-400 line-clamp-1"
               >
                 {product.name}
               </Link>
-              <p className="text-base font-extrabold text-slate-900 mt-1">
+              <p className="text-base font-extrabold text-slate-900 dark:text-slate-100 mt-1">
                 {formatCurrency(product.price)}
               </p>
             </div>
@@ -292,7 +292,7 @@ export function WishlistGridClient({
                   });
                   toast.success(`Added "${product.name}" to cart`);
                 }}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-3 py-2 text-xs font-semibold text-white hover:bg-indigo-700 disabled:bg-slate-200 disabled:text-slate-500"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-3 py-2 text-xs font-semibold text-white hover:bg-indigo-700 disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-slate-800 dark:disabled:text-slate-500"
               >
                 <ShoppingCart className="h-3.5 w-3.5" />
                 {product.stock > 0 ? "Move to Cart" : "Out of Stock"}
@@ -305,7 +305,7 @@ export function WishlistGridClient({
                   removeFromWishlist(product._id);
                   toast.success("Removed from wishlist");
                 }}
-                className="rounded-xl border border-slate-200 p-2 text-slate-500 hover:bg-rose-50 hover:text-rose-600"
+                className="rounded-xl border border-slate-200 p-2 text-slate-500 hover:bg-rose-50 hover:text-rose-600 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-rose-950/60 dark:hover:text-rose-400"
               >
                 <Trash2 className="h-4 w-4" />
               </button>
@@ -353,10 +353,10 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-4"
+      className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-4 dark:border-slate-800 dark:bg-slate-900"
     >
       <div>
-        <label htmlFor="contact-name" className="block text-sm font-medium text-slate-700 mb-1">
+        <label htmlFor="contact-name" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
           Full Name
         </label>
         <input
@@ -366,18 +366,18 @@ export function ContactForm() {
           value={values.name}
           onChange={(e) => setValues((v) => ({ ...v, name: e.target.value }))}
           aria-describedby={fieldErrors.name ? "contact-name-err" : undefined}
-          className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+          className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
           placeholder="Your name"
         />
         {fieldErrors.name && (
-          <p id="contact-name-err" role="alert" className="mt-1 text-xs text-rose-600">
+          <p id="contact-name-err" role="alert" className="mt-1 text-xs text-rose-600 dark:text-rose-400">
             {fieldErrors.name[0]}
           </p>
         )}
       </div>
 
       <div>
-        <label htmlFor="contact-email" className="block text-sm font-medium text-slate-700 mb-1">
+        <label htmlFor="contact-email" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
           Email Address
         </label>
         <input
@@ -387,18 +387,18 @@ export function ContactForm() {
           value={values.email}
           onChange={(e) => setValues((v) => ({ ...v, email: e.target.value }))}
           aria-describedby={fieldErrors.email ? "contact-email-err" : undefined}
-          className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+          className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
           placeholder="you@example.com"
         />
         {fieldErrors.email && (
-          <p id="contact-email-err" role="alert" className="mt-1 text-xs text-rose-600">
+          <p id="contact-email-err" role="alert" className="mt-1 text-xs text-rose-600 dark:text-rose-400">
             {fieldErrors.email[0]}
           </p>
         )}
       </div>
 
       <div>
-        <label htmlFor="contact-subject" className="block text-sm font-medium text-slate-700 mb-1">
+        <label htmlFor="contact-subject" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
           Subject
         </label>
         <input
@@ -408,18 +408,18 @@ export function ContactForm() {
           value={values.subject}
           onChange={(e) => setValues((v) => ({ ...v, subject: e.target.value }))}
           aria-describedby={fieldErrors.subject ? "contact-subject-err" : undefined}
-          className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+          className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
           placeholder="Order question or product inquiry"
         />
         {fieldErrors.subject && (
-          <p id="contact-subject-err" role="alert" className="mt-1 text-xs text-rose-600">
+          <p id="contact-subject-err" role="alert" className="mt-1 text-xs text-rose-600 dark:text-rose-400">
             {fieldErrors.subject[0]}
           </p>
         )}
       </div>
 
       <div>
-        <label htmlFor="contact-message" className="block text-sm font-medium text-slate-700 mb-1">
+        <label htmlFor="contact-message" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
           Message
         </label>
         <textarea
@@ -429,11 +429,11 @@ export function ContactForm() {
           value={values.message}
           onChange={(e) => setValues((v) => ({ ...v, message: e.target.value }))}
           aria-describedby={fieldErrors.message ? "contact-msg-err" : undefined}
-          className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+          className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
           placeholder="How can we help?"
         />
         {fieldErrors.message && (
-          <p id="contact-msg-err" role="alert" className="mt-1 text-xs text-rose-600">
+          <p id="contact-msg-err" role="alert" className="mt-1 text-xs text-rose-600 dark:text-rose-400">
             {fieldErrors.message[0]}
           </p>
         )}
@@ -444,8 +444,8 @@ export function ContactForm() {
           role="alert"
           className={`rounded-xl border px-3.5 py-2.5 text-sm font-medium ${
             statusMessage.ok
-              ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-              : "border-rose-200 bg-rose-50 text-rose-700"
+              ? "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-300"
+              : "border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-900 dark:bg-rose-950/60 dark:text-rose-300"
           }`}
         >
           {statusMessage.text}

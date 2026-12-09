@@ -90,16 +90,16 @@ export default async function HomePage() {
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
         <div className="flex items-end justify-between">
           <div>
-            <h2 className="text-2xl font-bold text-slate-900">
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100">
               Shop by Category
             </h2>
-            <p className="text-sm text-slate-500 mt-1">
+            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
               Jump directly into curated collections.
             </p>
           </div>
           <Link
             href="/categories"
-            className="text-sm font-semibold text-indigo-600 hover:text-indigo-700"
+            className="text-sm font-semibold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
           >
             All Categories →
           </Link>
@@ -110,9 +110,9 @@ export default async function HomePage() {
             <Link
               key={cat.name}
               href={`/categories/${cat.name}`}
-              className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition-all hover:border-indigo-300 hover:shadow-md"
+              className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition-all hover:border-indigo-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-500"
             >
-              <div className="relative h-36 w-full bg-slate-50 overflow-hidden">
+              <div className="relative h-36 w-full bg-slate-50 dark:bg-slate-800 overflow-hidden">
                 <Image
                   src={cat.image}
                   alt={cat.name}
@@ -123,14 +123,14 @@ export default async function HomePage() {
               </div>
               <div className="p-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-lg font-bold capitalize text-slate-900 group-hover:text-indigo-600">
+                  <h3 className="text-lg font-bold capitalize text-slate-900 group-hover:text-indigo-600 dark:text-slate-100 dark:group-hover:text-indigo-400">
                     {cat.name}
                   </h3>
-                  <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600">
+                  <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                     {cat.count} items
                   </span>
                 </div>
-                <p className="mt-1.5 text-xs text-slate-500 capitalize line-clamp-1">
+                <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400 capitalize line-clamp-1">
                   {cat.subCategories.join(" • ")}
                 </p>
               </div>
@@ -143,23 +143,23 @@ export default async function HomePage() {
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
         <div className="flex items-end justify-between">
           <div>
-            <h2 className="text-2xl font-bold text-slate-900">
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100">
               Featured Products
             </h2>
-            <p className="text-sm text-slate-500 mt-1">
+            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
               Top picks loved by verified customers.
             </p>
           </div>
           <Link
             href="/products?sort=rating"
-            className="text-sm font-semibold text-indigo-600 hover:text-indigo-700"
+            className="text-sm font-semibold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
           >
             Explore Featured →
           </Link>
         </div>
 
         {featured.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
+          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">
             No featured products available yet.
           </div>
         ) : (
@@ -175,14 +175,16 @@ export default async function HomePage() {
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
         <div className="flex items-end justify-between">
           <div>
-            <h2 className="text-2xl font-bold text-slate-900">New Arrivals</h2>
-            <p className="text-sm text-slate-500 mt-1">
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100">
+              New Arrivals
+            </h2>
+            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
               Freshly added inventory across all departments.
             </p>
           </div>
           <Link
             href="/products?sort=newest"
-            className="text-sm font-semibold text-indigo-600 hover:text-indigo-700"
+            className="text-sm font-semibold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
           >
             View All →
           </Link>

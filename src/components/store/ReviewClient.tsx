@@ -37,13 +37,13 @@ export function ReviewForm({
   return (
     <form
       action={formAction}
-      className="rounded-2xl border border-slate-200 bg-slate-50 p-5 space-y-4"
+      className="rounded-2xl border border-slate-200 bg-slate-50 p-5 space-y-4 dark:border-slate-800 dark:bg-slate-900"
     >
       <div className="flex items-center justify-between">
-        <h3 className="text-base font-bold text-slate-900">
+        <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
           {existingReview ? "Edit Your Verified Review" : "Write a Verified Review"}
         </h3>
-        <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800">
+        <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
           Verified Buyer
         </span>
       </div>
@@ -52,7 +52,7 @@ export function ReviewForm({
       <input type="hidden" name="rating" value={rating} />
 
       <div>
-        <span className="block text-sm font-medium text-slate-700 mb-1.5">
+        <span className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
           Your Rating
         </span>
         <div className="flex items-center gap-1">
@@ -68,12 +68,12 @@ export function ReviewForm({
                 className={`h-6 w-6 ${
                   value <= rating
                     ? "fill-amber-400 text-amber-400"
-                    : "fill-slate-200 text-slate-300"
+                    : "fill-slate-200 text-slate-300 dark:fill-slate-700 dark:text-slate-600"
                 }`}
               />
             </button>
           ))}
-          <span className="ml-2 text-sm font-semibold text-slate-700">
+          <span className="ml-2 text-sm font-semibold text-slate-700 dark:text-slate-300">
             {rating} / 5
           </span>
         </div>
@@ -87,7 +87,7 @@ export function ReviewForm({
       <div>
         <label
           htmlFor="review-comment"
-          className="block text-sm font-medium text-slate-700 mb-1.5"
+          className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5"
         >
           Your Review
         </label>
@@ -102,7 +102,7 @@ export function ReviewForm({
             state.fieldErrors?.comment ? "review-comment-error" : undefined
           }
           placeholder="Share how this product performs in everyday use..."
-          className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
+          className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
         />
         {state.fieldErrors?.comment && (
           <p
@@ -165,7 +165,7 @@ export function DeleteReviewButton({ reviewId }: { reviewId: string }) {
       onClick={handleDelete}
       disabled={isPending}
       aria-label="Delete review"
-      className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-rose-600 hover:bg-rose-50 disabled:opacity-50"
+      className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/60 disabled:opacity-50"
     >
       <Trash2 className="h-3.5 w-3.5" />
       {isPending ? "Deleting..." : "Delete"}

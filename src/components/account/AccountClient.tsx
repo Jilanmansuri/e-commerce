@@ -35,7 +35,7 @@ export function AccountSidebar() {
   return (
     <nav
       aria-label="Account navigation"
-      className="rounded-2xl border border-slate-200 bg-white p-3 shadow-xs space-y-1"
+      className="rounded-2xl border border-slate-200 bg-white p-3 shadow-xs space-y-1 dark:border-slate-800 dark:bg-slate-900"
     >
       {ACCOUNT_LINKS.map((item) => {
         const Icon = item.icon;
@@ -50,8 +50,8 @@ export function AccountSidebar() {
             href={item.href}
             className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
               active
-                ? "bg-indigo-50 text-indigo-700 font-semibold"
-                : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                ? "bg-indigo-50 text-indigo-700 font-semibold dark:bg-indigo-950/60 dark:text-indigo-300"
+                : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
             }`}
           >
             <Icon className="h-4 w-4" />
@@ -107,13 +107,15 @@ export function CheckoutForm({ defaultName }: { defaultName: string }) {
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-5"
+      className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-5 dark:border-slate-800 dark:bg-slate-900"
     >
-      <h2 className="text-lg font-bold text-slate-900">Shipping Address</h2>
+      <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
+        Shipping Address
+      </h2>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="fullName" className="block text-sm font-medium text-slate-700 mb-1">
+          <label htmlFor="fullName" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
             Full Name
           </label>
           <input
@@ -121,17 +123,17 @@ export function CheckoutForm({ defaultName }: { defaultName: string }) {
             type="text"
             {...register("fullName")}
             aria-describedby={errors.fullName ? "fullName-error" : undefined}
-            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
           />
           {errors.fullName && (
-            <p id="fullName-error" role="alert" className="mt-1 text-xs text-rose-600">
+            <p id="fullName-error" role="alert" className="mt-1 text-xs text-rose-600 dark:text-rose-400">
               {errors.fullName.message}
             </p>
           )}
         </div>
 
         <div>
-          <label htmlFor="phone" className="block text-sm font-medium text-slate-700 mb-1">
+          <label htmlFor="phone" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
             Phone Number
           </label>
           <input
@@ -140,10 +142,10 @@ export function CheckoutForm({ defaultName }: { defaultName: string }) {
             placeholder="9876543210"
             {...register("phone")}
             aria-describedby={errors.phone ? "phone-error" : undefined}
-            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
           />
           {errors.phone && (
-            <p id="phone-error" role="alert" className="mt-1 text-xs text-rose-600">
+            <p id="phone-error" role="alert" className="mt-1 text-xs text-rose-600 dark:text-rose-400">
               {errors.phone.message}
             </p>
           )}
@@ -151,7 +153,7 @@ export function CheckoutForm({ defaultName }: { defaultName: string }) {
       </div>
 
       <div>
-        <label htmlFor="addressLine" className="block text-sm font-medium text-slate-700 mb-1">
+        <label htmlFor="addressLine" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
           Street Address / Apartment
         </label>
         <input
@@ -160,10 +162,10 @@ export function CheckoutForm({ defaultName }: { defaultName: string }) {
           placeholder="42 Indiranagar 100 Feet Road, Apt 4B"
           {...register("addressLine")}
           aria-describedby={errors.addressLine ? "addressLine-error" : undefined}
-          className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+          className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
         />
         {errors.addressLine && (
-          <p id="addressLine-error" role="alert" className="mt-1 text-xs text-rose-600">
+          <p id="addressLine-error" role="alert" className="mt-1 text-xs text-rose-600 dark:text-rose-400">
             {errors.addressLine.message}
           </p>
         )}
@@ -171,7 +173,7 @@ export function CheckoutForm({ defaultName }: { defaultName: string }) {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div>
-          <label htmlFor="city" className="block text-sm font-medium text-slate-700 mb-1">
+          <label htmlFor="city" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
             City
           </label>
           <input
@@ -179,17 +181,17 @@ export function CheckoutForm({ defaultName }: { defaultName: string }) {
             type="text"
             {...register("city")}
             aria-describedby={errors.city ? "city-error" : undefined}
-            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
           />
           {errors.city && (
-            <p id="city-error" role="alert" className="mt-1 text-xs text-rose-600">
+            <p id="city-error" role="alert" className="mt-1 text-xs text-rose-600 dark:text-rose-400">
               {errors.city.message}
             </p>
           )}
         </div>
 
         <div>
-          <label htmlFor="state" className="block text-sm font-medium text-slate-700 mb-1">
+          <label htmlFor="state" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
             State
           </label>
           <input
@@ -197,17 +199,17 @@ export function CheckoutForm({ defaultName }: { defaultName: string }) {
             type="text"
             {...register("state")}
             aria-describedby={errors.state ? "state-error" : undefined}
-            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
           />
           {errors.state && (
-            <p id="state-error" role="alert" className="mt-1 text-xs text-rose-600">
+            <p id="state-error" role="alert" className="mt-1 text-xs text-rose-600 dark:text-rose-400">
               {errors.state.message}
             </p>
           )}
         </div>
 
         <div>
-          <label htmlFor="pincode" className="block text-sm font-medium text-slate-700 mb-1">
+          <label htmlFor="pincode" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
             Pincode
           </label>
           <input
@@ -216,33 +218,33 @@ export function CheckoutForm({ defaultName }: { defaultName: string }) {
             placeholder="560038"
             {...register("pincode")}
             aria-describedby={errors.pincode ? "pincode-error" : undefined}
-            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
           />
           {errors.pincode && (
-            <p id="pincode-error" role="alert" className="mt-1 text-xs text-rose-600">
+            <p id="pincode-error" role="alert" className="mt-1 text-xs text-rose-600 dark:text-rose-400">
               {errors.pincode.message}
             </p>
           )}
         </div>
       </div>
 
-      <div className="rounded-xl border border-indigo-200 bg-indigo-50/70 p-4 flex items-center justify-between gap-3">
+      <div className="rounded-xl border border-indigo-200 bg-indigo-50/70 p-4 flex items-center justify-between gap-3 dark:border-indigo-900 dark:bg-indigo-950/50">
         <div className="flex items-center gap-3">
-          <Banknote className="h-5 w-5 text-indigo-600 shrink-0" />
+          <Banknote className="h-5 w-5 text-indigo-600 dark:text-indigo-400 shrink-0" />
           <div>
-            <p className="text-sm font-bold text-slate-900">
+            <p className="text-sm font-bold text-slate-900 dark:text-slate-100">
               Cash on Delivery (COD)
             </p>
-            <p className="text-xs text-slate-600">
+            <p className="text-xs text-slate-600 dark:text-slate-400">
               Pay in cash or UPI at your doorstep upon delivery.
             </p>
           </div>
         </div>
-        <ShieldCheck className="h-5 w-5 text-emerald-600 shrink-0" />
+        <ShieldCheck className="h-5 w-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
       </div>
 
       {serverError && (
-        <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm font-medium text-rose-700">
+        <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm font-medium text-rose-700 dark:border-rose-900 dark:bg-rose-950/60 dark:text-rose-300">
           {serverError}
         </p>
       )}
@@ -283,7 +285,7 @@ export function OrderStatusActions({
 
   if (allowedRules.length === 0) {
     return role === "ADMIN" ? (
-      <p className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
+      <p className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-300">
         This order is in a terminal status ({currentStatus}). No further status
         transitions are permitted.
       </p>
@@ -336,9 +338,9 @@ export function OrderStatusActions({
       case "success":
         return "bg-emerald-600 text-white hover:bg-emerald-700";
       case "danger":
-        return "border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100";
+        return "border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 dark:border-rose-900 dark:bg-rose-950/60 dark:text-rose-300 dark:hover:bg-rose-950";
       case "warning":
-        return "border border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100";
+        return "border border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100 dark:border-amber-900 dark:bg-amber-950/60 dark:text-amber-300 dark:hover:bg-amber-950";
       case "primary":
       default:
         return "bg-indigo-600 text-white hover:bg-indigo-700";
@@ -366,13 +368,13 @@ export function OrderStatusActions({
       {confirmRule && (
         <form
           onSubmit={handleConfirmForm}
-          className="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-3"
+          className="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-3 dark:border-slate-700 dark:bg-slate-800/60"
         >
-          <p className="text-sm font-bold text-slate-900">
+          <p className="text-sm font-bold text-slate-900 dark:text-slate-100">
             Confirm Action: {confirmRule.label}
           </p>
           <div>
-            <label htmlFor="order-status-note" className="block text-xs font-medium text-slate-600 mb-1">
+            <label htmlFor="order-status-note" className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
               Reason / Note (required)
             </label>
             <textarea
@@ -382,11 +384,11 @@ export function OrderStatusActions({
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="Enter reason..."
-              className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+              className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
             />
           </div>
           {error && (
-            <p role="alert" className="text-xs font-medium text-rose-600">
+            <p role="alert" className="text-xs font-medium text-rose-600 dark:text-rose-400">
               {error}
             </p>
           )}
@@ -394,7 +396,7 @@ export function OrderStatusActions({
             <button
               type="submit"
               disabled={isPending}
-              className="rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
+              className="rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-500 disabled:opacity-60"
             >
               {isPending ? "Saving..." : `Confirm ${confirmRule.label}`}
             </button>
@@ -405,7 +407,7 @@ export function OrderStatusActions({
                 setNote("");
                 setError("");
               }}
-              className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+              className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
             >
               Cancel
             </button>

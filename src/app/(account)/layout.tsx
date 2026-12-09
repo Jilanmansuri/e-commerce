@@ -26,7 +26,7 @@ export default function AccountLayout({ children }: { children: ReactNode }) {
       <main className="flex-1 mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <Suspense
           fallback={
-            <div className="h-72 rounded-2xl border border-slate-200 bg-white animate-pulse" />
+            <div className="h-72 rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 animate-pulse" />
           }
         >
           <AccountAuthGate>{children}</AccountAuthGate>
